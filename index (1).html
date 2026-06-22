@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakmi Yamin Pak Harto – Mie Legendaris Sejak 1985</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:      #C0392B;
+      --red-dark: #922B21;
+      --red-light:#F1948A;
+      --gold:     #D4AC0D;
+      --cream:    #FEF9F0;
+      --warm:     #FDF3E3;
+      --brown:    #6E2E0A;
+      --text:     #2C1503;
+      --gray:     #7F8C8D;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 16px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(254,249,240,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192,57,43,0.1);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 900; color: var(--red);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500; color: var(--text);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta {
+      background: var(--red); color: white;
+      padding: 10px 24px; border-radius: 100px;
+      font-size: 0.85rem; font-weight: 600; text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 48px;
+      padding: 120px 48px 80px;
+      background: var(--cream);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 65% at 80% 50%, rgba(192,57,43,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 45% at 15% 85%, rgba(212,172,13,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.25);
+      color: var(--red-dark); padding: 6px 16px; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease both;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1.08; font-weight: 900; color: var(--text);
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+    h1 em { font-style: italic; color: var(--red); }
+    h1 span { color: var(--gold); }
+    .hero-sub {
+      margin-top: 20px; max-width: 460px;
+      font-size: 1rem; line-height: 1.75; color: #5a3a1a; font-weight: 300;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-actions {
+      margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--red); color: white;
+      padding: 15px 32px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 20px rgba(192,57,43,0.3);
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(192,57,43,0.4); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      padding: 15px 28px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500; text-decoration: none;
+      border: 1.5px solid rgba(44,21,3,0.2);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--red); color: var(--red); }
+    .hero-stats {
+      margin-top: 48px; display: flex; gap: 40px;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--red);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+      animation: fadeIn 1.2s 0.3s ease both;
+    }
+    .hero-img-wrap {
+      width: 420px; height: 500px;
+      border-radius: 220px 220px 160px 160px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(192,57,43,0.18);
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-float-card {
+      position: absolute; bottom: 60px; left: -20px;
+      background: white; border-radius: 16px; padding: 16px 20px;
+      box-shadow: 0 12px 40px rgba(44,21,3,0.12);
+      animation: float 4s ease-in-out infinite;
+    }
+    .float-tag { font-size: 0.72rem; color: var(--gray); font-weight: 500; }
+    .float-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--text); margin-top: 2px;
+    }
+    .float-stars { color: var(--gold); font-size: 0.82rem; margin-top: 4px; }
+    .hero-float-card2 {
+      position: absolute; top: 70px; right: -10px;
+      background: var(--red); color: white;
+      border-radius: 14px; padding: 14px 18px;
+      box-shadow: 0 12px 40px rgba(192,57,43,0.3);
+      animation: float 4s 1.2s ease-in-out infinite;
+    }
+    .float2-lbl { font-size: 0.7rem; opacity: 0.75; }
+    .float2-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-top: 2px;
+    }
+
+    /* PROBLEM / VALUE PROP */
+    #problem {
+      padding: 100px 48px;
+      background: var(--text);
+      color: var(--cream);
+      position: relative; overflow: hidden;
+    }
+    #problem::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,57,43,0.12), transparent 70%);
+    }
+    .section-eyebrow {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 16px; display: block;
+    }
+    .problem-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .problem-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700;
+      line-height: 1.2; color: var(--cream);
+    }
+    .problem-heading em { font-style: italic; color: var(--red-light); }
+    .problem-text {
+      font-size: 0.93rem; line-height: 1.8; color: rgba(254,249,240,0.7);
+      margin-top: 20px;
+    }
+    .val-cards { display: flex; flex-direction: column; gap: 18px; }
+    .val-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 22px 26px;
+      display: flex; gap: 18px; align-items: flex-start;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .val-card:hover { background: rgba(255,255,255,0.09); transform: translateX(4px); }
+    .val-icon {
+      width: 44px; height: 44px; background: rgba(192,57,43,0.2);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .val-title { font-weight: 600; font-size: 0.95rem; color: var(--cream); }
+    .val-desc { font-size: 0.83rem; color: rgba(254,249,240,0.6); margin-top: 4px; line-height: 1.6; }
+
+    /* FEATURES / MENU */
+    #features { padding: 100px 48px; background: var(--warm); }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 900;
+      color: var(--text); line-height: 1.15;
+    }
+    .section-sub { font-size: 0.93rem; color: var(--gray); margin-top: 10px; font-weight: 300; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+    }
+    .feat-card {
+      background: white; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 2px 18px rgba(44,21,3,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feat-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(44,21,3,0.13); }
+    .feat-img { width: 100%; height: 196px; object-fit: cover; display: block; }
+    .feat-body { padding: 22px 22px 26px; }
+    .feat-tag {
+      display: inline-block; background: rgba(192,57,43,0.1);
+      color: var(--red-dark); font-size: 0.7rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 100px; letter-spacing: 0.5px; margin-bottom: 10px;
+    }
+    .feat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--text);
+    }
+    .feat-desc { font-size: 0.83rem; color: var(--gray); margin-top: 8px; line-height: 1.6; }
+    .feat-price {
+      margin-top: 14px; font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 700; color: var(--red);
+    }
+
+    /* Benefits */
+    .benefits-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      margin-top: 56px; border: 1px solid rgba(44,21,3,0.1);
+      border-radius: 18px; overflow: hidden;
+    }
+    .benefit-item {
+      padding: 30px 24px; text-align: center;
+      border-right: 1px solid rgba(44,21,3,0.1); background: white;
+    }
+    .benefit-item:last-child { border-right: none; }
+    .benefit-icon { font-size: 1.9rem; margin-bottom: 10px; display: block; }
+    .benefit-title { font-weight: 600; color: var(--text); font-size: 0.9rem; }
+    .benefit-desc { font-size: 0.78rem; color: var(--gray); margin-top: 5px; line-height: 1.5; }
+
+    /* SOCIAL PROOF */
+    #social-proof {
+      padding: 100px 48px;
+      background: var(--cream);
+    }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      margin-top: 56px;
+    }
+    .testi-card {
+      background: white; border-radius: 20px; padding: 30px;
+      box-shadow: 0 2px 16px rgba(44,21,3,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(44,21,3,0.11); }
+    .testi-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; }
+    .testi-quote {
+      font-size: 0.93rem; line-height: 1.72; color: #3a2010;
+      font-family: 'Playfair Display', serif; font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+      flex-shrink: 0; background: #f0d9c5;
+    }
+    .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .testi-name { font-weight: 600; font-size: 0.88rem; color: var(--text); }
+    .testi-role { font-size: 0.76rem; color: var(--gray); margin-top: 2px; }
+    .media-strip { margin-top: 60px; text-align: center; }
+    .media-label { font-size: 0.75rem; color: #aaa; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px; }
+    .media-logos { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+    .media-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: rgba(44,21,3,0.2);
+    }
+
+    /* FINAL CTA */
+    #final-cta {
+      padding: 100px 48px;
+      background: var(--red);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #final-cta::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.07), transparent 70%);
+    }
+    .cta-eyebrow {
+      display: inline-block; background: rgba(255,255,255,0.15);
+      color: white; padding: 6px 18px; border-radius: 100px;
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 22px;
+    }
+    .cta-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 900;
+      color: white; line-height: 1.1; max-width: 680px; margin: 0 auto;
+    }
+    .cta-heading em { font-style: italic; color: var(--gold); }
+    .cta-sub {
+      font-size: 1rem; color: rgba(255,255,255,0.75); margin-top: 18px;
+      max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7;
+    }
+    .cta-actions {
+      margin-top: 38px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-white {
+      background: white; color: var(--red);
+      padding: 15px 34px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(0,0,0,0.2); }
+    .btn-outline-white {
+      background: transparent; color: white;
+      padding: 15px 30px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.08); }
+    .cta-note { margin-top: 18px; font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+
+    /* FOOTER */
+    footer { background: #1a0902; padding: 56px 48px 28px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; color: var(--cream);
+    }
+    .footer-brand span { color: var(--gold); }
+    .footer-tagline { font-size: 0.83rem; color: rgba(254,249,240,0.45); margin-top: 10px; line-height: 1.6; }
+    .footer-col-title {
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 2px;
+      color: var(--gold); font-weight: 600; margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      color: rgba(254,249,240,0.5); font-size: 0.86rem; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      padding-top: 26px; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(254,249,240,0.28); }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); color: rgba(254,249,240,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; text-decoration: none; font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .social-btn:hover { background: rgba(192,57,43,0.3); color: var(--red-light); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 100px 20px 60px; text-align: center; }
+      .hero-stats { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-img-wrap { width: 290px; height: 360px; }
+      .problem-grid { grid-template-columns: 1fr; gap: 36px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .benefits-strip { grid-template-columns: 1fr 1fr; }
+      .benefit-item { border-right: none; border-bottom: 1px solid rgba(44,21,3,0.1); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      #problem, #features, #social-proof, #final-cta, footer { padding: 65px 20px; }
+    }
+    @media (max-width: 540px) {
+      .benefits-strip { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Bakmi <span>Yamin</span> Pak Harto</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Keunggulan</a></li>
+    <li><a href="#features">Menu</a></li>
+    <li><a href="#social-proof">Testimoni</a></li>
+  </ul>
+  <a href="#final-cta" class="nav-cta">Pesan Sekarang →</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div>
+    <div class="hero-badge">🍜 Mie Legendaris Sejak 1985 · Semarang</div>
+    <h1>Satu Suapan,<br /><em>Seribu</em><br /><span>Kenangan</span></h1>
+    <p class="hero-sub">
+      Bakmi Yamin Pak Harto hadir sejak 1985 dengan resep rahasia turun-temurun.
+      Daging ayam kampung pilihan, kaldu segar setiap hari, dan cita rasa yang
+      tak pernah berubah — karena nostalgia selalu terasa di setiap mangkuk.
+    </p>
+    <div class="hero-actions">
+      <a href="#final-cta" class="btn-primary">🍜 Pesan Sekarang</a>
+      <a href="#features" class="btn-secondary">Lihat Menu Lengkap</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">38+</div>
+        <div class="stat-label">Tahun Berdiri</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Rating Google</div>
+      </div>
+      <div>
+        <div class="stat-num">10rb+</div>
+        <div class="stat-label">Pelanggan Setia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=80"
+           alt="Semangkuk Bakmi Yamin lezat" />
+    </div>
+    <div class="hero-float-card">
+      <div class="float-tag">Menu Terlaris</div>
+      <div class="float-name">Bakmi Yamin Spesial</div>
+      <div class="float-stars">★★★★★ (2.4rb ulasan)</div>
+    </div>
+    <div class="hero-float-card2">
+      <div class="float2-lbl">Mulai dari</div>
+      <div class="float2-val">Rp 18K</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROBLEM / VALUE PROP ══ -->
+<section id="problem">
+  <div class="problem-grid">
+    <div>
+      <span class="section-eyebrow">Kenapa Bakmi Yamin Pak Harto?</span>
+      <h2 class="problem-heading">Susah Cari Bakmi yang<br /><em>Benar-Benar Enak</em>?</h2>
+      <p class="problem-text">
+        Banyak restoran mie menggunakan bahan instan, bumbu kemasan, dan kaldu serbuk.
+        Rasanya seragam, tak berkarakter — dan kamu merasa tidak mendapat nilai untuk uang yang kamu bayar.
+        Di Bakmi Yamin Pak Harto, semuanya dibuat dari nol setiap pagi. Tidak ada kompromi dalam cita rasa.
+      </p>
+    </div>
+    <div class="val-cards">
+      <div class="val-card">
+        <div class="val-icon">🍗</div>
+        <div>
+          <div class="val-title">Ayam Kampung Segar Harian</div>
+          <div class="val-desc">Kami tidak pakai ayam beku. Daging ayam kampung diproses setiap pagi agar tekstur dan rasa selalu prima.</div>
+        </div>
+      </div>
+      <div class="val-card">
+        <div class="val-icon">🌿</div>
+        <div>
+          <div class="val-title">Bumbu Rahasia Turun-Temurun</div>
+          <div class="val-desc">Resep kami tak berubah sejak 1985. Kombinasi rempah khusus yang menciptakan cita rasa khas yang tak bisa ditiru.</div>
+        </div>
+      </div>
+      <div class="val-card">
+        <div class="val-icon">🫙</div>
+        <div>
+          <div class="val-title">Tanpa MSG & Pengawet</div>
+          <div class="val-desc">Kaldu kami direbus minimal 6 jam. Umami alami dari tulang ayam, bukan dari penyedap buatan.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES / MENU ══ -->
+<section id="features">
+  <div class="section-header">
+    <span class="section-eyebrow" style="color:var(--red)">Menu Andalan</span>
+    <h2 class="section-title">Pilihan Menu Terbaik Kami</h2>
+    <p class="section-sub">Setiap porsi dibuat dengan cinta dan bahan segar pilihan terbaik.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <img class="feat-img"
+           src="https://images.unsplash.com/photo-1576577445504-6af96477db52?w=600&q=80"
+           alt="Bakmi Yamin Original" />
+      <div class="feat-body">
+        <span class="feat-tag">Favorit #1</span>
+        <div class="feat-name">Bakmi Yamin Original</div>
+        <p class="feat-desc">Mie kuning kenyal dengan kuah kaldu ayam bening, topping ayam kampung suwir, pangsit rebus, dan taburan bawang goreng renyah.</p>
+        <div class="feat-price">Rp 18.000</div>
+      </div>
+    </div>
+    <div class="feat-card">
+      <img class="feat-img"
+           src="https://images.unsplash.com/photo-1583032015879-e5022cb87c3b?w=600&q=80"
+           alt="Bakmi Yamin Spesial" />
+      <div class="feat-body">
+        <span class="feat-tag">Best Value</span>
+        <div class="feat-name">Bakmi Yamin Spesial</div>
+        <p class="feat-desc">Porsi double ayam kampung + pangsit goreng crispy + telur rebus setengah matang. Kenyang sempurna untuk makan siang.</p>
+        <div class="feat-price">Rp 25.000</div>
+      </div>
+    </div>
+    <div class="feat-card">
+      <img class="feat-img"
+           src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80"
+           alt="Bakmi Goreng Jawa" />
+      <div class="feat-body">
+        <span class="feat-tag">Pilihan Baru</span>
+        <div class="feat-name">Bakmi Goreng Jawa</div>
+        <p class="feat-desc">Mie goreng kering dengan bumbu kecap Jawa manis-gurih, ayam kampung, sawi hijau segar, dan sambal bawang pedas.</p>
+        <div class="feat-price">Rp 22.000</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="benefits-strip">
+    <div class="benefit-item">
+      <span class="benefit-icon">🕖</span>
+      <div class="benefit-title">Buka 06.00–21.00</div>
+      <div class="benefit-desc">Sarapan, makan siang, hingga makan malam tersedia setiap hari</div>
+    </div>
+    <div class="benefit-item">
+      <span class="benefit-icon">🛵</span>
+      <div class="benefit-title">Pesan Antar</div>
+      <div class="benefit-desc">Tersedia via GoFood, GrabFood, dan WhatsApp langsung</div>
+    </div>
+    <div class="benefit-item">
+      <span class="benefit-icon">🎂</span>
+      <div class="benefit-title">Catering & Acara</div>
+      <div class="benefit-desc">Tersedia paket catering untuk arisan, hajatan, dan acara kantor</div>
+    </div>
+    <div class="benefit-item">
+      <span class="benefit-icon">💳</span>
+      <div class="benefit-title">Bayar Mudah</div>
+      <div class="benefit-desc">Tunai, transfer, QRIS, GoPay, OVO, Dana semuanya diterima</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOCIAL PROOF ══ -->
+<section id="social-proof">
+  <div class="section-header">
+    <span class="section-eyebrow" style="color:var(--red)">Testimoni Pelanggan</span>
+    <h2 class="section-title">Mereka Sudah Merasakan<br />Keistimewaannya</h2>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Sudah langganan sejak kecil, ikut orang tua. Sekarang bawa anak sendiri ke sini. Rasanya beneran nggak berubah sama sekali — ini yang bikin bakmi Pak Harto selalu spesial."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Hendra" />
+        </div>
+        <div>
+          <div class="testi-name">Hendra Kurniawan</div>
+          <div class="testi-role">Pelanggan 20 tahun, Semarang</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Pernah coba banyak bakmi yamin di berbagai kota, tapi tetap balik ke Pak Harto. Kaldunya bening tapi kaya rasa banget. Pangsitnya tipis dan isinya banyak. Paling nggak ada duanya!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sari" />
+        </div>
+        <div>
+          <div class="testi-name">Sari Dewi Kusuma</div>
+          <div class="testi-role">Food Blogger, Jogja</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Pakai jasa catering Pak Harto untuk acara pernikahan kami, semua tamu puas! Porsinya besar, tepat waktu, dan rasanya konsisten dari mangkuk pertama sampai terakhir. Highly recommended!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Budi" />
+        </div>
+        <div>
+          <div class="testi-name">Budi Santoso</div>
+          <div class="testi-role">Owner Toko, Semarang</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-strip">
+    <p class="media-label">Diliput & Direkomendasikan Oleh</p>
+    <div class="media-logos">
+      <span class="media-logo-text">Kompas</span>
+      <span class="media-logo-text">Tribun Jateng</span>
+      <span class="media-logo-text">IDN Times</span>
+      <span class="media-logo-text">Suara Merdeka</span>
+      <span class="media-logo-text">Jateng Viral</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL CTA ══ -->
+<section id="final-cta">
+  <span class="cta-eyebrow">Jangan Tunda Lagi</span>
+  <h2 class="cta-heading">Rasakan Mie Legendaris yang <em>Tak Lekang Waktu</em></h2>
+  <p class="cta-sub">
+    Pesan sekarang via WhatsApp atau kunjungi langsung warung kami.
+    Gratis es teh untuk pembelian pertama!
+  </p>
+  <div class="cta-actions">
+    <a href="https://wa.me/6281234567890?text=Halo%20Pak%20Harto!%20Saya%20mau%20pesan%20Bakmi%20Yamin."
+       target="_blank" class="btn-white">
+      💬 Pesan via WhatsApp
+    </a>
+    <a href="#features" class="btn-outline-white">Lihat Menu</a>
+  </div>
+  <p class="cta-note">Tersedia dine-in & take away • GoFood & GrabFood • Catering acara tersedia</p>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Bakmi <span>Yamin</span> Pak Harto</div>
+      <p class="footer-tagline">
+        Mie legendaris Semarang sejak 1985. Satu suapan, seribu kenangan —
+        karena makanan terbaik selalu dibuat dengan cinta dan bahan segar.
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title">Menu</div>
+      <ul class="footer-links">
+        <li><a href="#">Bakmi Yamin Original</a></li>
+        <li><a href="#">Bakmi Yamin Spesial</a></li>
+        <li><a href="#">Bakmi Goreng Jawa</a></li>
+        <li><a href="#">Pangsit & Dimsum</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Sejarah Warung</a></li>
+        <li><a href="#">Paket Catering</a></li>
+        <li><a href="#">Franchise</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Lokasi & Kontak</div>
+      <ul class="footer-links">
+        <li><a href="#">📍 Jl. Mataram No. 45, Semarang</a></li>
+        <li><a href="#">📱 +62 812-3456-7890</a></li>
+        <li><a href="#">⏰ Setiap Hari 06.00–21.00</a></li>
+        <li><a href="#">✉️ bakmiyaminpakharto@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Bakmi Yamin Pak Harto. Dibuat dengan 🍜 di Semarang.</div>
+    <div class="footer-socials">
+      <a href="#" class="social-btn">ig</a>
+      <a href="#" class="social-btn">tk</a>
+      <a href="#" class="social-btn">fb</a>
+      <a href="#" class="social-btn">wa</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
